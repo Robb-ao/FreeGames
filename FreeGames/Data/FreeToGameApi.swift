@@ -33,7 +33,7 @@ class FreeToGameApi {
     }
     
     static func getGameById (id: Int)  async -> Game? {
-        guard var url = URL(string: "\(FreeToGameApi.BASE_URL)/game?id=\(id)") else {
+        guard let url = URL(string: "\(FreeToGameApi.BASE_URL)/game?id=\(id)") else {
             print("Invalid URL")
             return nil
         }
