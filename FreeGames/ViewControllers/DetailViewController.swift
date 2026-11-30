@@ -1,0 +1,75 @@
+//
+//  DetailViewController.swift
+//  FreeGames
+//
+//  Created by Mananas on 26/11/2026.
+//
+
+import UIKit
+
+class DetailViewController: UIViewController {
+    
+    var game: Game!
+    
+    @IBOutlet weak var thumbnailImageView: UIImageView!
+    
+    @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var developerLabel: UILabel!
+    @IBOutlet weak var publisherLabel: UILabel!
+    @IBOutlet weak var descriptionLabel: UILabel!
+    
+    @IBOutlet weak var systemRequirementsOSLabel: UILabel!
+    @IBOutlet weak var systemRequirementsProcessorLabel: UILabel!
+    @IBOutlet weak var systemRequirementsMemoryLabel: UILabel!
+    @IBOutlet weak var systemRequirementsGraphicsLabel: UILabel!
+    @IBOutlet weak var systemRequirementsStorageLabel: UILabel!
+
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        // Do any additional setup after loading the view.
+        
+        self.navigationItem.title = game.title
+        
+        Task {
+            //Llamada en un hilo secundario o tarea
+            game = await FreeToGameApi.getGameById(id: game.id)
+            
+            DispatchQueue.main.async {
+                self.loadData()
+            }
+        }
+    }
+    
+    func loadData() {
+        developerLabel.text = game.developer
+        publisherLabel.text = game.publisher
+        titleLabel.text = game.title
+        thumbnailImageView.loadFrom(url: game.thumbnail)
+        descriptionLabel.text = game.description
+        
+        systemRequirementsOSLabel.text = game.systemRequirements?.os
+        systemRequirementsProcessorLabel.text = game.systemRequirements?.processor
+        systemRequirementsMemoryLabel.text = game.systemRequirements?.memory
+        systemRequirementsGraphicsLabel.text = game.systemRequirements?.graphics
+        systemRequirementsStorageLabel.text = game.systemRequirements?.storage
+    }
+
+    @IBAction func showMoreClicked(_ sender: UIButton) {
+        if descriptionLabel.numberOfLines == 0 {
+            descriptionLabel.numberOfLines = 5
+            sender.setTitle("Show more", for: .normal)
+            UIView.animate(withDuration: 0.5) {
+                sender.imageView?.transform = .identity
+            }
+        } else {
+            descriptionLabel.numberOfLines = 0
+            sender.setTitle("Show less", for: .normal)
+            sender.setImage(UIImage(systemName: "chevron.up"), for: .normal)
+            UIView.animate(withDuration: 0.5) {
+                sender.imageView?.transform = CGAffineTransform(scaleX: 1, y: -1)
+            }
+        }
+    }
+}
