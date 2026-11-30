@@ -24,11 +24,17 @@ class DetailViewController: UIViewController {
     @IBOutlet weak var systemRequirementsGraphicsLabel: UILabel!
     @IBOutlet weak var systemRequirementsStorageLabel: UILabel!
 
+    @IBOutlet var cardView: [UIView]!
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        
+        for card in cardView {
+            card.roundCorners(radius: 16)
+        }
         
         self.navigationItem.title = game.title
         
