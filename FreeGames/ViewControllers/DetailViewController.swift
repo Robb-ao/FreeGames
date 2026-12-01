@@ -7,7 +7,7 @@
 
 import UIKit
 
-class DetailViewController: UIViewController {
+class DetailViewController: UIViewController, UICollectionViewDataSource {
     
     var game: Game!
     
@@ -17,6 +17,9 @@ class DetailViewController: UIViewController {
     @IBOutlet weak var developerLabel: UILabel!
     @IBOutlet weak var publisherLabel: UILabel!
     @IBOutlet weak var descriptionLabel: UILabel!
+    
+    
+    @IBOutlet weak var screenshotsCollectionView: UICollectionView!
     
     @IBOutlet weak var systemRequirementsOSLabel: UILabel!
     @IBOutlet weak var systemRequirementsProcessorLabel: UILabel!
@@ -29,6 +32,8 @@ class DetailViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        screenshotsCollectionView.dataSource = self
 
         // Do any additional setup after loading the view.
         
@@ -55,11 +60,25 @@ class DetailViewController: UIViewController {
         thumbnailImageView.loadFrom(url: game.thumbnail)
         descriptionLabel.text = game.description
         
+        screenshotsCollectionView.reloadData()
+        
         systemRequirementsOSLabel.text = game.systemRequirements?.os
         systemRequirementsProcessorLabel.text = game.systemRequirements?.processor
         systemRequirementsMemoryLabel.text = game.systemRequirements?.memory
         systemRequirementsGraphicsLabel.text = game.systemRequirements?.graphics
         systemRequirementsStorageLabel.text = game.systemRequirements?.storage
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return game.screenshots?.count ?? 0
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "Screenshot Cell", for: indexPath) as! ScreenshotViewCell
+        let screenshot = game.screenshots![indexPath.row]
+        cell.configure(with: screenshot)
+        return cell
+        
     }
 
     @IBAction func showMoreClicked(_ sender: UIButton) {
