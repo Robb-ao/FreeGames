@@ -97,4 +97,28 @@ class DetailViewController: UIViewController, UICollectionViewDataSource {
             }
         }
     }
+    
+    @IBAction func playButtonClicked(_ sender: Any) {
+        if let url = URL(string: game.gameUrl) {
+            UIApplication.shared.open(url, options: [:]) { success in
+                if !success {
+                    // Opcional: Manejar el caso en el que no se pudo abrir la URL
+                    print("No se pudo abrir la URL: \(url)")
+                }
+            }
+        }
+    }
+
+    
+    @IBAction func shareButtonClicked(_ sender: Any) {
+        let text = "Look at this game: \(game.profileUrl)"
+        
+        let textToShare = [text]
+        
+        let activityController = UIActivityViewController(activityItems: textToShare, applicationActivities: nil)
+        activityController.popoverPresentationController?.sourceView = self.view
+        
+        self.present(activityController, animated: true, completion: nil)
+    }
+    
 }
